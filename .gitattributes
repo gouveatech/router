@@ -1,0 +1,4 @@
+/.github/ export-ignore
+/docs/mission/ export-ignore
+/tests/ export-ignore
+/composer.lock export-ignore
