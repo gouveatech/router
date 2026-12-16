@@ -48,6 +48,59 @@ $expectException = static function (string $class, Closure $callback) use ($asse
     throw new RuntimeException('Expected exception ' . $class . ' was not thrown.');
 };
 
+$executePhpSource = static function (string $source): string {
+    $autoload = var_export(dirname(__DIR__) . '/vendor/autoload.php', true);
+    $source = str_replace(
+        [
+            "require __DIR__ . '/vendor/autoload.php';",
+            "require dirname(__DIR__) . '/vendor/autoload.php';",
+        ],
+        'require ' . $autoload . ';',
+        $source,
+    );
+
+    $temporaryFile = tempnam(sys_get_temp_dir(), 'gouveatech-router-example-');
+    if ($temporaryFile === false) {
+        throw new RuntimeException('Could not create a temporary file for the PHP documentation example.');
+    }
+
+    try {
+        if (file_put_contents($temporaryFile, $source) === false) {
+            throw new RuntimeException('Could not write the PHP documentation example to a temporary file.');
+        }
+
+        $process = proc_open(
+            [PHP_BINARY, $temporaryFile],
+            [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']],
+            $pipes,
+            dirname(__DIR__),
+        );
+        if (!is_resource($process)) {
+            throw new RuntimeException('Could not run the PHP documentation example.');
+        }
+
+        fclose($pipes[0]);
+        $stdout = stream_get_contents($pipes[1]);
+        $stderr = stream_get_contents($pipes[2]);
+        fclose($pipes[1]);
+        fclose($pipes[2]);
+        $exitCode = proc_close($process);
+
+        if ($exitCode !== 0) {
+            throw new RuntimeException('PHP example failed: ' . (is_string($stderr) ? $stderr : 'unknown error'));
+        }
+        if (!is_string($stdout)) {
+            throw new RuntimeException('Could not read PHP example output.');
+        }
+
+        return $stdout;
+    } finally {
+        if (is_file($temporaryFile) && !unlink($temporaryFile)) {
+            throw new RuntimeException('Could not remove the temporary PHP documentation example.');
+        }
+    }
+};
+
 $test('all explicitly supported HTTP methods dispatch', static function () use ($assertSame): void {
     $router = new Router();
     $register = [
@@ -160,6 +213,38 @@ $test('groups compose prefixes, names, and middleware in order', static function
         '/api/v1/users/7?q=hello%20world',
         $router->url('api.v1.users.show', ['id' => 7], ['q' => 'hello world']),
     );
+});
+
+$test('nested group README examples and runnable example execute', static function () use ($assertSame, $executePhpSource): void {
+    $expectedOutput = '/api/v1/users/42' . PHP_EOL . '{"id":"42"}';
+    $examples = [
+        ['README.md', 'Groups and middleware'],
+        ['README.pt-BR.md', 'Grupos e middlewares'],
+    ];
+
+    foreach ($examples as [$file, $heading]) {
+        $readme = file_get_contents(dirname(__DIR__) . '/' . $file);
+        if ($readme === false) {
+            throw new RuntimeException('Could not read ' . $file . '.');
+        }
+
+        $sectionPattern = '~## ' . preg_quote($heading, '~') . '(.*?)(?=\R## |\z)~s';
+        if (preg_match($sectionPattern, $readme, $section) !== 1) {
+            throw new RuntimeException('Could not find the groups section in ' . $file . '.');
+        }
+        if (preg_match('~```php\R(.*?)\R```~s', $section[1], $code) !== 1) {
+            throw new RuntimeException('Could not find the PHP example in ' . $file . '.');
+        }
+
+        $assertSame($expectedOutput, $executePhpSource($code[1]), 'README example from ' . $file);
+    }
+
+    $exampleFile = file_get_contents(dirname(__DIR__) . '/examples/groups.php');
+    if ($exampleFile === false) {
+        throw new RuntimeException('Could not read examples/groups.php.');
+    }
+
+    $assertSame($expectedOutput, $executePhpSource($exampleFile), 'examples/groups.php');
 });
 
 $test('URL generation validates parameters and applies encoding', static function () use ($assertSame, $expectException): void {

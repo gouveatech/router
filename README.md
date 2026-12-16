@@ -101,13 +101,21 @@ $requireApiKey = static function (Request $request, callable $next): Response {
 $showUser = static fn (Request $request, array $parameters): Response =>
     Response::json(['id' => $parameters['id']]);
 
-$router->group('/api', static function (RouteGroup $api): void {
-    $api->group('/v1', static function (RouteGroup $v1): void {
+$router->group('/api', static function (RouteGroup $api) use ($showUser): void {
+    $api->group('/v1', static function (RouteGroup $v1) use ($showUser): void {
         $v1->get('/users/{id}', $showUser)
             ->whereNumber('id')
             ->name('users.show');
     }, namePrefix: 'v1');
 }, [$requireApiKey], 'api');
+
+$response = $router->dispatch(new Request(
+    'GET',
+    '/api/v1/users/42',
+    ['X-Api-Key' => 'example-key'],
+));
+fwrite(STDOUT, $router->url('api.v1.users.show', ['id' => 42]) . PHP_EOL);
+$response->send();
 ```
 
 A middleware may be a callable with signature `function (Request $request, callable $next): Response` or an implementation of `MiddlewareInterface`. A middleware can return a response without calling `$next`. Route handlers use `function (Request $request, array $parameters): Response` and must return a `Response`.
