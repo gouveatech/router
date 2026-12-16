@@ -7,22 +7,30 @@ Scope: standalone PHP library only. No commercial SaaS or production application
 
 Package metadata and PSR-4 autoloading are in `composer.json`. Runtime code has no third-party dependencies and requires PHP 8.1 or newer. The library includes request and response values, path validation, route registration, constraints, nested groups, middleware, named URLs, and HTTP dispatch including `HEAD`, `OPTIONS`, `404`, and `405` behavior.
 
-English and Brazilian Portuguese API documentation, MIT license, contribution/security guidance, changelog, example, and PHP 8.1–8.5 CI configuration are included. Tests, CI configuration, Composer lock files, and mission reports are excluded from Composer archive exports by `.gitattributes`.
+English and Brazilian Portuguese API documentation, MIT license, contribution/security guidance, changelog, runnable examples, and PHP 8.1–8.5 CI configuration are included. Tests, CI configuration, Composer lock files, and mission reports are excluded from Composer archive exports by `.gitattributes`.
 
 ## Validation
 
 - `composer validate --strict`: passed.
 - `composer test`: 16 tests passed, 0 failed (PHP 8.5.13).
 - `php -l`: passed for all 11 PHP source, test, and example files (PHP 8.5.13).
-- External clean Composer consumer using a local `path` repository: install, PSR-4 autoload, and synthetic request dispatch passed.
-- PHP 8.1–8.4 execution and GitHub Actions CI: not run yet; the CI matrix is configured for PHP 8.1–8.5.
-- Packagist installation: not attempted because the package is not indexed. The local path install is not evidence of Packagist publication.
-- `gtaudit.py scan --changed`: 21 files scanned with 0 findings before the first commit; the final documentation/example update is re-audited before amending that local commit.
+- External clean Composer consumer using a local `path` repository: install, PSR-4 autoload, and synthetic request dispatch passed. This is not a Packagist install.
+- GitHub Actions run for tag `v1.0.0`: all five matrix jobs passed on PHP 8.1, 8.2, 8.3, 8.4, and 8.5: <https://github.com/gouveatech/router/actions/runs/49796288500>.
+- `gtaudit.py scan --changed`: the original 21 files and final 4-file documentation/example update each had 0 findings. The follow-up changelog/report commit receives a separate pre-commit scan.
+- Git metadata audit: the tagged source commit was checked with 0 findings; the follow-up commit is audited before push.
 
-## Publication status
+## GitHub publication
 
-The exact public repository lookup `gouveatech/router` returned GitHub API 404. The connected GitHub identity is `angelogouvea-lab`; the connected organization-membership query returned an empty list. The available GitHub connector exposes no repository-creation or release-creation operation, and no `gh` CLI is installed. Therefore this session cannot create the repository in the requested organization, push the package, or create the v1.0.0 release without an authorized organization-capable GitHub path.
+- Public repository: <https://github.com/gouveatech/router>.
+- Source commit: `1e07bf45d17b4756664e856a34b702fb50e388f8`, authored and committed by the authorized Angelo Gouvea identity.
+- Normal push of `main` and annotated tag `v1.0.0` succeeded. The tag resolves to the source commit above.
+- Public stable release: <https://github.com/gouveatech/router/releases/tag/v1.0.0>.
+- GitHub Actions completed successfully for both the branch push and the release tag push.
 
-Packagist does not currently resolve `gouveatech/router`. Packagist's official submission instructions require submitting a public VCS repository URL while logged in. No Packagist publication tool or authenticated Packagist session is available here, so registration, indexing, webhook setup, and the public `composer require gouveatech/router` check remain pending.
+## Packagist status
 
-No credential was requested or improvised. No package code was published to a different owner. The isolated local repository is retained for continuation once organization repository-creation/push access and Packagist submission access are available.
+`composer show --all gouveatech/router` queried Packagist and returned “Package not found.” The command `composer require gouveatech/router` was not run because the package is not indexed.
+
+The Composer authentication configuration available in this environment has no Packagist username/token fields, and no Packagist connector or authenticated submission session is exposed. Packagist's `create-package` endpoint requires an authenticated main API token. Registration, indexing, automatic update hook setup, and a public `composer require` verification remain pending until the package is submitted through an authorized Packagist session.
+
+No Packagist credential was requested or improvised. No deployment or change to KAFLOW, GT Agency, or another commercial system was performed.
