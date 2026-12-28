@@ -12,4 +12,4 @@ Contributions are welcome through issues and pull requests in the public reposit
 
 The project uses PSR-4 autoloading, strict types, typed public APIs, and immutable response helpers. Route handlers and middleware must return `GouveaTech\Router\Response` instances. Exceptions are not converted to responses by the library.
 
-Please do not include secrets, private customer data, generated dependency directories, or unrelated formatting changes. By submitting a contribution, you agree that it may be distributed under the MIT License included in this repository.
+Please do not include secrets, private customer data, generated dependency directories, or unrelated formatting changes. Contributions are distributed under the source-available license terms in `LICENSE` for the applicable release.

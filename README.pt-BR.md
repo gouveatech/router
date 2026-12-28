@@ -11,7 +11,7 @@ Um roteador HTTP pequeno, sem dependências, para aplicações PHP. Oferece regi
 ## Instalação
 
 ```sh
-composer require gouveatech/router
+composer require gouveatech/router:^2.0.0
 ```
 
 ## Início rápido
@@ -184,4 +184,4 @@ O executor de testes do repositório não depende de framework de testes. O CI e
 
 ## Licença
 
-MIT. Consulte [LICENSE](LICENSE).
+A versão `2.0.0` é distribuída sob os termos source-available de [LICENSE](LICENSE): MIT, Commons Clause 1.0 e Adendo GouveaTech de Integração Comercial e Atribuição 1.0. A versão publicada `v1.0.0` permanece sob os termos MIT originais. A licença combinada não é uma licença Open Source aprovada pela Open Source Initiative.

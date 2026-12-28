@@ -11,7 +11,7 @@ A small, dependency-free HTTP router for PHP applications. It provides explicit 
 ## Installation
 
 ```sh
-composer require gouveatech/router
+composer require gouveatech/router:^2.0.0
 ```
 
 ## Quick start
@@ -184,4 +184,4 @@ The repository test runner has no test-framework dependency. CI runs the same su
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+Version `2.0.0` is distributed under the source-available terms in [LICENSE](LICENSE): MIT, Commons Clause 1.0, and GouveaTech Commercial Integration and Attribution Addendum 1.0. The published `v1.0.0` release remains under its original MIT terms. This combined license is not an Open Source license approved by the Open Source Initiative.

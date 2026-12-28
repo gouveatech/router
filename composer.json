@@ -2,7 +2,7 @@
   "name": "gouveatech/router",
   "description": "A dependency-free, framework-agnostic HTTP router for PHP.",
   "type": "library",
-  "license": "MIT",
+  "license": "(MIT AND LicenseRef-GouveaTech-Source-Available-1.0)",
   "keywords": ["router", "routing", "http", "framework-agnostic"],
   "homepage": "https://github.com/gouveatech/router",
   "support": {
